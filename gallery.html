@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Trishakti Pradeep Guru | Spiritual Journey & Puja Ceremonies</title>
+    <meta name="description" content="Explore the divine gallery of Trishakti Pradeep Guru - spiritual ceremonies, pujas, client interactions, and sacred moments captured in time">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: '#FF9933',
+                        maroon: '#800020',
+                        gold: '#FFD700',
+                        'gold-light': '#FFF4E6',
+                        'saffron-light': '#FFE5CC',
+                        'maroon-dark': '#4A0010'
+                    },
+                    fontFamily: {
+                        'serif': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #FF9933, #800020, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF9933' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 153, 51, 0.3);
+        }
+        
+        .gallery-overlay {
+            background: linear-gradient(to top, rgba(128, 0, 32, 0.9), rgba(128, 0, 32, 0.4));
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="scroll-smooth pattern-bg">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/98 backdrop-blur-sm shadow-lg z-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-om text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-maroon">Trishakti Pradeep Guru</span>
+                        <div class="text-xs text-gray-600">Vedic Astrologer & Spiritual Guide</div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
+                        <i class="fas fa-home mr-2"></i>Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
+                        <i class="fas fa-user mr-2"></i>About
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="services.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
+                        <i class="fas fa-star mr-2"></i>Services
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="products.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
+                        <i class="fas fa-shopping-bag mr-2"></i>Products
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="gallery.html" class="nav-link text-saffron font-semibold border-b-2 border-saffron pb-1 transition-all duration-300">
+                        <i class="fas fa-images mr-2"></i>Gallery
+                    </a>
+                    <a href="testimonials.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
+                        <i class="fas fa-comments mr-2"></i>Testimonials
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
+                        <i class="fas fa-phone mr-2"></i>Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="tel:+919876543210" class="bg-gradient-to-r from-saffron to-gold text-white px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300">
+                        <i class="fas fa-phone-alt mr-2"></i>Call Now
+                    </a>
+                </div>
+                
+                <button class="md:hidden text-gray-700 hover:text-saffron transition-colors" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-saffron/20">
+            <div class="container mx-auto px-4 py-4 space-y-3">
+                <a href="index.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                    <i class="fas fa-home mr-3"></i>Home
+                </a>
+                <a href="about.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                    <i class="fas fa-user mr-3"></i>About Guru Ji
+                </a>
+                <a href="services.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                    <i class="fas fa-star mr-3"></i>Our Services
+                </a>
+                <a href="products.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                    <i class="fas fa-shopping-bag mr-3"></i>Products
+                </a>
+                <a href="gallery.html" class="mobile-nav-link flex items-center text-saffron font-semibold bg-saffron/10 px-3 py-2 rounded-lg">
+                    <i class="fas fa-images mr-3"></i>Gallery
+                </a>
+                <a href="testimonials.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                    <i class="fas fa-comments mr-3"></i>Testimonials
+                </a>
+                <a href="contact.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                    <i class="fas fa-phone mr-3"></i>Contact Us
+                </a>
+                <div class="pt-3 border-t border-gray-200">
+                    <a href="tel:+919876543210" class="w-full bg-gradient-to-r from-saffron to-gold text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300 text-center">
+                        <i class="fas fa-phone-alt mr-2"></i>Emergency Call
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gold-light/30 via-white to-saffron-light/20">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="font-serif text-5xl md:text-6xl font-bold mb-6">
+                    <span class="text-gradient">Divine Gallery</span>
+                </h1>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Witness the sacred journey, divine ceremonies, and spiritual moments captured through the lens of devotion and wisdom
+                </p>
+                <div class="w-32 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full mt-6"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Categories -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="filterGallery('all')" class="category-btn bg-gradient-to-r from-saffron to-gold text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all">
+                    All Photos
+                </button>
+                <button onclick="filterGallery('puja')" class="category-btn bg-white border-2 border-saffron text-saffron px-6 py-3 rounded-full font-semibold hover:bg-saffron hover:text-white transition-all">
+                    Puja Ceremonies
+                </button>
+                <button onclick="filterGallery('consultation')" class="category-btn bg-white border-2 border-saffron text-saffron px-6 py-3 rounded-full font-semibold hover:bg-saffron hover:text-white transition-all">
+                    Consultations
+                </button>
+                <button onclick="filterGallery('events')" class="category-btn bg-white border-2 border-saffron text-saffron px-6 py-3 rounded-full font-semibold hover:bg-saffron hover:text-white transition-all">
+                    Spiritual Events
+                </button>
+                <button onclick="filterGallery('ashram')" class="category-btn bg-white border-2 border-saffron text-saffron px-6 py-3 rounded-full font-semibold hover:bg-saffron hover:text-white transition-all">
+                    Ashram Life
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Grid -->
+    <section class="py-20 bg-gradient-to-b from-white to-gold-light/20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="galleryGrid">
+                
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="puja" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FF9933/FFFFFF?text=Ganesh+Puja" alt="Ganesh Puja Ceremony" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Ganesh Puja Ceremony</h3>
+                                <p class="text-sm">Sacred ritual for new beginnings</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="consultation" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/800020/FFD700?text=Client+Consultation" alt="Client Consultation" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Personal Consultation</h3>
+                                <p class="text-sm">Divine guidance session</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="events" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FFD700/800020?text=Spiritual+Event" alt="Spiritual Event" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Spiritual Gathering</h3>
+                                <p class="text-sm">Community blessing ceremony</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="ashram" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FF9933/FFFFFF?text=Ashram+Life" alt="Ashram Life" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Ashram Life</h3>
+                                <p class="text-sm">Daily spiritual practices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="puja" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/800020/FFD700?text=Navagraha+Puja" alt="Navagraha Puja" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Navagraha Puja</h3>
+                                <p class="text-sm">Planetary harmony ritual</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="consultation" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FFD700/800020?text=Kundali+Reading" alt="Kundali Reading" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Kundali Analysis</h3>
+                                <p class="text-sm">Birth chart reading session</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="events" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FF9933/FFFFFF?text=Festival+Celebration" alt="Festival Celebration" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Festival Celebration</h3>
+                                <p class="text-sm">Diwali blessings ceremony</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="ashram" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/800020/FFD700?text=Meditation+Hall" alt="Meditation Hall" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Meditation Hall</h3>
+                                <p class="text-sm">Sacred space for inner peace</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 9 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="puja" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FFD700/800020?text=Maha+Mrityunjaya" alt="Maha Mrityunjaya Jaap" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Maha Mrityunjaya Jaap</h3>
+                                <p class="text-sm">Healing and protection ritual</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 10 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="consultation" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FF9933/FFFFFF?text=Group+Session" alt="Group Session" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Group Counseling</h3>
+                                <p class="text-sm">Spiritual wisdom sharing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 11 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="events" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/800020/FFD700?text=Full+Moon+Ceremony" alt="Full Moon Ceremony" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Full Moon Ceremony</h3>
+                                <p class="text-sm">Lunar energy blessing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 12 -->
+                <div class="gallery-item rounded-xl overflow-hidden shadow-lg" data-category="ashram" onclick="openModal(this)">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/400x300/FFD700/800020?text=Yoga+Session" alt="Yoga Session" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-4 text-white">
+                                <h3 class="font-bold text-lg">Yoga & Meditation</h3>
+                                <p class="text-sm">Morning spiritual practice</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="absolute top-4 right-8 text-white text-4xl font-bold cursor-pointer hover:text-saffron transition-colors">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    
+    <!-- Video Gallery Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">
+                    <span class="text-gradient">Video Gallery</span>
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Experience the divine energy through our collection of spiritual videos</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full mt-4"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="aspect-video bg-gradient-to-br from-saffron/20 to-gold/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-play-circle text-6xl text-saffron mb-2"></i>
+                            <p class="text-gray-600">Guru Ji's Divine Message</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-maroon">Spiritual Wisdom</h4>
+                        <p class="text-gray-600 text-sm">Guidance for modern life challenges</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="aspect-video bg-gradient-to-br from-maroon/20 to-saffron/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-play-circle text-6xl text-maroon mb-2"></i>
+                            <p class="text-gray-600">Puja Ceremony</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-maroon">Sacred Ritual</h4>
+                        <p class="text-gray-600 text-sm">Live puja ceremony recording</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="aspect-video bg-gradient-to-br from-gold/20 to-saffron/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-play-circle text-6xl text-gold mb-2"></i>
+                            <p class="text-gray-600">Client Testimonials</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-maroon">Success Stories</h4>
+                        <p class="text-gray-600 text-sm">Real experiences from clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-saffron to-maroon text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Experience the Divine</h2>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto mb-8">
+                Join us for a spiritual journey that will transform your life. Book your consultation today and experience the power of Vedic wisdom.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-gold text-maroon px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-maroon transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Book Consultation
+                </a>
+                <a href="services.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-maroon transition-all duration-300">
+                    <i class="fas fa-star mr-2"></i>
+                    Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-maroon text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center">
+                            <i class="fas fa-om text-white"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold">Trishakti Pradeep Guru</span>
+                    </div>
+                    <p class="text-white/80">
+                        Your trusted guide for Vedic astrology, spiritual wisdom, and divine solutions for life's challenges.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-white/80 hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-white/80 hover:text-gold transition-colors">About</a></li>
+                        <li><a href="services.html" class="text-white/80 hover:text-gold transition-colors">Services</a></li>
+                        <li><a href="contact.html" class="text-white/80 hover:text-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/80 hover:text-gold transition-colors">Vedic Astrology</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-gold transition-colors">Kundali Matching</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-gold transition-colors">Vastu Consultation</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-gold transition-colors">Puja Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><i class="fas fa-phone mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@trishaktipradeepguru.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Delhi, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-white/80">&copy; 2024 Trishakti Pradeep Guru. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Sticky Call & WhatsApp Buttons -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+        <a href="tel:+919876543210" class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors animate-pulse">
+            <i class="fas fa-phone text-xl"></i>
+        </a>
+        <a href="https://wa.me/919876543210" target="_blank" class="bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-700 transition-colors">
+            <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-saffron', 'to-gold', 'text-white');
+                btn.classList.add('bg-white', 'border-2', 'border-saffron', 'text-saffron');
+            });
+            
+            event.target.classList.remove('bg-white', 'border-2', 'border-saffron', 'text-saffron');
+            event.target.classList.add('bg-gradient-to-r', 'from-saffron', 'to-gold', 'text-white');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 100);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+        
+        // Modal Functions
+        function openModal(element) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const img = element.querySelector('img');
+            
+            modal.classList.add('active');
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+        
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all gallery items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+        
+        // ESC key to close modal
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
