@@ -85,93 +85,257 @@
             transform: translateY(-10px);
             box-shadow: 0 20px 40px rgba(255, 153, 51, 0.2);
         }
+        
+        /* Improved Image and Scroll Fixes */
+        .hero-image-container {
+            position: relative;
+            z-index: 10;
+            will-change: transform;
+        }
+        
+        .hero-image {
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+            will-change: transform;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .call-badge {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 153, 51, 0.2);
+            will-change: transform;
+        }
+        
+        /* Better Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section Fixes */
+        #home {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-attachment: fixed;
+        }
+        
+        #home > .absolute {
+            position: absolute !important;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        #home > .container {
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* Parallax Effect */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transform: translateZ(0);
+        }
+        
+        /* Better Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Scroll-triggered animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Better Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #FF9933, #FFD700);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 153, 51, 0.4);
+        }
+        
+        /* Improved Card Styles */
+        .card-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 153, 51, 0.1);
+        }
+        
+        /* Better Navigation */
+        .nav-mobile {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+        }
+        
+        /* Mobile Responsive Improvements */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1.2;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem !important;
+            }
+            
+            .section-title {
+                font-size: 2rem !important;
+            }
+            
+            .mobile-padding {
+                padding: 1rem !important;
+            }
+            
+            .mobile-center {
+                text-align: center !important;
+            }
+            
+            .mobile-full-width {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            .mobile-stack {
+                flex-direction: column !important;
+            }
+            
+            .mobile-space-y-4 > * + * {
+                margin-top: 1rem !important;
+            }
+            
+            .hero-image-container {
+                margin-top: 2rem;
+            }
+        }
     </style>
 </head>
 <body class="scroll-smooth">
     
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/98 backdrop-blur-sm shadow-lg z-50 transition-all duration-300">
+    <nav class="fixed top-0 w-full nav-mobile shadow-lg z-50 transition-all duration-300">
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center py-4">
                 <div class="flex items-center space-x-3">
-                    <div class="w-12 h-12 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-om text-white text-xl"></i>
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-om text-white text-lg md:text-xl"></i>
                     </div>
                     <div>
-                        <span class="font-serif text-xl font-bold text-maroon">Trishakti Pradeep Guru</span>
-                        <div class="text-xs text-gray-600">Vedic Astrologer & Spiritual Guide</div>
+                        <span class="font-serif text-lg md:text-xl font-bold text-maroon">Trishakti Pradeep Guru</span>
+                        <div class="text-xs text-gray-600 hidden md:block">Vedic Astrologer & Spiritual Guide</div>
                     </div>
                 </div>
                 
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link text-saffron font-semibold border-b-2 border-saffron pb-1 transition-all duration-300">
-                        <i class="fas fa-home mr-2"></i>Home
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="nav-link text-saffron font-semibold border-b-2 border-saffron pb-1 transition-all duration-300 text-sm">
+                        <i class="fas fa-home mr-1"></i>Home
                     </a>
-                    <a href="about.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
-                        <i class="fas fa-user mr-2"></i>About
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group text-sm">
+                        <i class="fas fa-user mr-1"></i>About
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
                     </a>
-                    <a href="services.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
-                        <i class="fas fa-star mr-2"></i>Services
+                    <a href="services.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group text-sm">
+                        <i class="fas fa-star mr-1"></i>Services
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
                     </a>
-                    <a href="products.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
-                        <i class="fas fa-shopping-bag mr-2"></i>Products
+                    <a href="products.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group text-sm">
+                        <i class="fas fa-shopping-bag mr-1"></i>Products
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
                     </a>
-                    <a href="gallery.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
-                        <i class="fas fa-images mr-2"></i>Gallery
+                    <a href="gallery.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group text-sm">
+                        <i class="fas fa-images mr-1"></i>Gallery
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
                     </a>
-                    <a href="testimonials.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
-                        <i class="fas fa-comments mr-2"></i>Testimonials
+                    <a href="testimonials.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group text-sm">
+                        <i class="fas fa-comments mr-1"></i>Testimonials
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
                     </a>
-                    <a href="contact.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group">
-                        <i class="fas fa-phone mr-2"></i>Contact
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-saffron transition-all duration-300 relative group text-sm">
+                        <i class="fas fa-phone mr-1"></i>Contact
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-saffron transition-all duration-300 group-hover:w-full"></span>
                     </a>
                 </div>
                 
-                <div class="hidden md:flex items-center space-x-4">
-                    <a href="tel:+919876543210" class="bg-gradient-to-r from-saffron to-gold text-white px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300">
-                        <i class="fas fa-phone-alt mr-2"></i>Call Now
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="tel:+919876543210" class="btn-primary text-white px-3 py-2 rounded-full text-sm font-semibold">
+                        <i class="fas fa-phone-alt mr-1"></i>Call Now
                     </a>
                 </div>
                 
-                <button class="md:hidden text-gray-700 hover:text-saffron transition-colors" onclick="toggleMobileMenu()">
-                    <i class="fas fa-bars text-2xl"></i>
+                <button class="md:hidden text-gray-700 hover:text-saffron transition-colors p-2" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
                 </button>
             </div>
         </div>
         
         <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-saffron/20">
-            <div class="container mx-auto px-4 py-4 space-y-3">
-                <a href="index.html" class="mobile-nav-link flex items-center text-saffron font-semibold bg-saffron/10 px-3 py-2 rounded-lg">
+        <div id="mobileMenu" class="hidden md:hidden nav-mobile border-t border-saffron/20">
+            <div class="container mx-auto px-4 py-3 space-y-2 mobile-space-y-4">
+                <a href="index.html" class="mobile-nav-link flex items-center text-saffron font-semibold bg-saffron/10 px-3 py-2 rounded-lg text-sm">
                     <i class="fas fa-home mr-3"></i>Home
                 </a>
-                <a href="about.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                <a href="about.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300 text-sm">
                     <i class="fas fa-user mr-3"></i>About Guru Ji
                 </a>
-                <a href="services.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                <a href="services.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300 text-sm">
                     <i class="fas fa-star mr-3"></i>Our Services
                 </a>
-                <a href="products.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                <a href="products.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300 text-sm">
                     <i class="fas fa-shopping-bag mr-3"></i>Products
                 </a>
-                <a href="gallery.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                <a href="gallery.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300 text-sm">
                     <i class="fas fa-images mr-3"></i>Gallery
                 </a>
-                <a href="testimonials.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
+                <a href="testimonials.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300 text-sm">
                     <i class="fas fa-comments mr-3"></i>Testimonials
                 </a>
-                <a href="contact.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300">
-                    <i class="fas fa-phone mr-3"></i>Contact Us
+                <a href="contact.html" class="mobile-nav-link flex items-center text-gray-700 hover:text-saffron hover:bg-saffron/10 px-3 py-2 rounded-lg transition-all duration-300 text-sm">
+                    <i class="fas fa-phone mr-3"></i>Contact
                 </a>
-                <div class="pt-3 border-t border-gray-200">
-                    <a href="tel:+919876543210" class="w-full bg-gradient-to-r from-saffron to-gold text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300 text-center">
-                        <i class="fas fa-phone-alt mr-2"></i>Emergency Call
+                
+                <div class="pt-3 border-t border-saffron/20">
+                    <a href="tel:+919876543210" class="btn-primary text-white px-4 py-3 rounded-full font-semibold text-sm w-full text-center block">
+                        <i class="fas fa-phone-alt mr-2"></i>Call Now
                     </a>
                 </div>
             </div>
@@ -180,64 +344,67 @@
     
     <!-- Hero Section -->
     <section id="home" class="min-h-screen flex items-center relative overflow-hidden pt-20">
-        <div class="absolute inset-0 bg-gradient-to-br from-gold-light/20 via-white to-saffron-light/20"></div>
+        <div class="parallax-bg absolute inset-0 bg-gradient-to-br from-gold-light/20 via-white to-saffron-light/20"></div>
         
         <div class="container mx-auto px-4 relative z-10">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="text-center md:text-left">
-                    <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6">
-                        <span class="text-gradient">Discover Your Divine Path</span>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="text-center md:text-left fade-in-up scroll-reveal">
+                    <h1 class="hero-title font-serif text-3xl md:text-6xl font-bold mb-4 md:mb-6">
+                        <span class="text-gradient">Authentic Vedic Puja & Powerful Spiritual Remedies</span>
                     </h1>
-                    <p class="text-lg md:text-xl text-gray-700 mb-8">
-                        Experience authentic Vedic astrology guidance and spiritual wisdom from renowned astrologer Trishakti Pradeep Guru. Transform your life with ancient wisdom and divine blessings.
+                    <p class="hero-subtitle text-base md:text-xl text-gray-700 mb-4 md:mb-6">
+                        Guidance and Rituals by Pandit Pradeep Guru Ji at Baglamukhi Dham, Nalkheda
+                    </p>
+                    <p class="text-base md:text-lg text-gray-600 mb-6 md:mb-8">
+                        Experience traditional Vedic rituals, astrology guidance, and spiritual remedies performed with devotion, discipline, and authenticity to help overcome life's challenges.
                     </p>
                     
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                        <button onclick="scrollToSection('contact')" class="bg-gradient-to-r from-saffron to-gold text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start mb-6 md:mb-8">
+                        <button onclick="scrollToSection('contact')" class="btn-primary text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base w-full sm:w-auto">
                             <i class="fas fa-calendar-check mr-2"></i>
                             Book Consultation
                         </button>
-                        <button onclick="scrollToSection('services')" class="border-2 border-saffron text-saffron px-8 py-4 rounded-full font-semibold hover:bg-saffron hover:text-white transition-all duration-300">
-                            <i class="fas fa-eye mr-2"></i>
-                            Explore Services
-                        </button>
-                        <a href="gallery.html" class="bg-gradient-to-r from-maroon to-saffron text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-300">
-                            <i class="fas fa-images mr-2"></i>
-                            View Gallery
+                        <a href="https://wa.me/918109530280" target="_blank" class="bg-green-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base w-full sm:w-auto text-center hover:bg-green-700 transition-colors">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            WhatsApp Now
                         </a>
                     </div>
                     
-                    <div class="mt-8 flex items-center justify-center md:justify-start space-x-6">
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-maroon">15+</div>
-                            <div class="text-sm text-gray-600">Years Experience</div>
+                    <div class="grid grid-cols-2 md:flex gap-4 md:gap-6 justify-center md:justify-start">
+                        <div class="text-center p-3 md:p-4 bg-white/80 backdrop-blur-sm rounded-xl">
+                            <div class="text-2xl md:text-3xl font-bold text-maroon">15+</div>
+                            <div class="text-xs md:text-sm text-gray-600">Years of Spiritual Experience</div>
                         </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-maroon">10K+</div>
-                            <div class="text-sm text-gray-600">Happy Clients</div>
+                        <div class="text-center p-3 md:p-4 bg-white/80 backdrop-blur-sm rounded-xl">
+                            <div class="text-2xl md:text-3xl font-bold text-maroon">10,000+</div>
+                            <div class="text-xs md:text-sm text-gray-600">Satisfied Devotees</div>
                         </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-maroon">100%</div>
-                            <div class="text-sm text-gray-600">Satisfaction</div>
+                        <div class="text-center p-3 md:p-4 bg-white/80 backdrop-blur-sm rounded-xl">
+                            <div class="text-2xl md:text-3xl font-bold text-maroon">100%</div>
+                            <div class="text-xs md:text-sm text-gray-600">Authentic Vedic Rituals</div>
+                        </div>
+                        <div class="text-center p-3 md:p-4 bg-white/80 backdrop-blur-sm rounded-xl">
+                            <div class="text-2xl md:text-3xl font-bold text-maroon">India & Abroad</div>
+                            <div class="text-xs md:text-sm text-gray-600">Services Available</div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="relative">
+                <div class="relative hero-image-container scroll-reveal">
                     <div class="animate-float">
                         <div class="relative">
-                            <img src="image/Home/Pandeet Ji Image.webp" alt="Trishakti Pradeep Guru" class="rounded-2xl shadow-2xl w-full max-w-md mx-auto object-cover aspect-[4/5]">
+                            <img src="image/Home/Pandeet Ji Image.webp" alt="Trishakti Pradeep Guru" class="hero-image rounded-2xl shadow-2xl w-full max-w-xs md:max-w-md mx-auto object-cover aspect-[4/5]">
                             <div class="absolute inset-0 bg-gradient-to-t from-maroon/20 to-transparent rounded-2xl"></div>
                         </div>
                     </div>
-                    <div class="absolute -bottom-4 -right-4 bg-white rounded-xl shadow-xl p-4 animate-glow backdrop-blur-sm bg-white/95">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-12 h-12 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center">
-                                <i class="fas fa-phone text-white"></i>
+                    <div class="absolute -bottom-2 md:-bottom-4 -right-2 md:-right-4 call-badge rounded-xl shadow-xl p-3 md:p-4 animate-glow">
+                        <div class="flex items-center space-x-2 md:space-x-3">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-white text-sm md:text-base"></i>
                             </div>
                             <div>
-                                <div class="text-sm text-gray-600">Call Now</div>
-                                <div class="font-bold text-maroon">+91 98765 43210</div>
+                                <div class="text-xs md:text-sm text-gray-600">Call Now</div>
+                                <div class="font-bold text-maroon text-sm md:text-base">+91 81095 30280</div>
                             </div>
                         </div>
                     </div>
@@ -251,7 +418,7 @@
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">
-                    <span class="text-gradient">About Guru Ji</span>
+                    <span class="text-gradient">About Pandit Pradeep Guru Ji</span>
                 </h2>
                 <div class="w-24 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full"></div>
             </div>
@@ -266,42 +433,40 @@
                 </div>
                 
                 <div>
-                    <h3 class="font-serif text-3xl font-bold text-maroon mb-4">Trishakti Pradeep Guru</h3>
                     <p class="text-gray-700 mb-6 leading-relaxed">
-                        With over 15 years of dedicated practice in Vedic astrology and spiritual guidance, Trishakti Pradeep Guru has helped thousands of individuals find their true path and overcome life's challenges through ancient wisdom and divine interventions.
+                        Pandit Pradeep Guru Ji is a renowned Vedic astrologer and spiritual guide based at Baglamukhi Dham, Nalkheda. With deep knowledge of astrology, tantra, and Vedic rituals, he has helped thousands of devotees find clarity, peace, and positive direction in life.
                     </p>
                     
-                    <div class="space-y-4 mb-6">
-                        <div class="flex items-start space-x-3">
-                            <i class="fas fa-check-circle text-saffron mt-1"></i>
-                            <div>
-                                <h4 class="font-semibold text-maroon">Expert Vedic Astrologer</h4>
-                                <p class="text-gray-600">Deep knowledge of ancient Vedic scriptures and astrological sciences</p>
-                            </div>
+                    <div class="bg-gradient-to-r from-saffron/5 to-gold/5 rounded-xl p-6 mb-6 border border-saffron/20">
+                        <h3 class="font-bold text-maroon text-xl mb-3">Our Spiritual Mission</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            To provide authentic Vedic guidance and powerful spiritual solutions that help individuals overcome life's challenges through traditional rituals, astrology insights, and divine blessings.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-saffron text-xl"></i>
+                            <span class="text-gray-700">Authentic Vedic Rituals</span>
                         </div>
-                        
-                        <div class="flex items-start space-x-3">
-                            <i class="fas fa-check-circle text-saffron mt-1"></i>
-                            <div>
-                                <h4 class="font-semibold text-maroon">Spiritual Guide</h4>
-                                <p class="text-gray-600">Providing spiritual solutions for modern life challenges</p>
-                            </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-saffron text-xl"></i>
+                            <span class="text-gray-700">Expert Astrology Guidance</span>
                         </div>
-                        
-                        <div class="flex items-start space-x-3">
-                            <i class="fas fa-check-circle text-saffron mt-1"></i>
-                            <div>
-                                <h4 class="font-semibold text-maroon">Puja Specialist</h4>
-                                <p class="text-gray-600">Performing authentic Vedic rituals and pujas for divine blessings</p>
-                            </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-saffron text-xl"></i>
+                            <span class="text-gray-700">Powerful Tantra Solutions</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-saffron text-xl"></i>
+                            <span class="text-gray-700">Personalized Remedies</span>
                         </div>
                     </div>
                     
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 bg-saffron/10 text-saffron rounded-full text-sm font-medium">Vedic Astrology</span>
-                        <span class="px-4 py-2 bg-maroon/10 text-maroon rounded-full text-sm font-medium">Kundali Matching</span>
-                        <span class="px-4 py-2 bg-gold/20 text-gold rounded-full text-sm font-medium">Vastu Shastra</span>
-                        <span class="px-4 py-2 bg-saffron/10 text-saffron rounded-full text-sm font-medium">Puja & Havan</span>
+                    <div class="mb-6">
+                        <a href="about.html" class="btn-primary text-white px-6 py-3 rounded-full font-semibold inline-flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -411,46 +576,39 @@
     <section id="puja" class="py-20 bg-gradient-to-r from-maroon to-saffron text-white">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Special Puja Services</h2>
-                <p class="text-white/90 max-w-2xl mx-auto">Powerful Vedic rituals performed by Guru Ji for divine blessings and problem resolution</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Special Vedic Puja Services</h2>
                 <div class="w-24 h-1 bg-gold mx-auto rounded-full mt-4"></div>
             </div>
             
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-om text-5xl text-gold mb-4"></i>
-                        <h3 class="font-serif text-2xl font-bold mb-2">Maha Shivratri Puja</h3>
-                        <p class="text-white/80 mb-4">Powerful Lord Shiva worship for removing obstacles and attaining spiritual growth</p>
-                        <div class="text-3xl font-bold text-gold mb-2">₹5,100</div>
-                        <button class="bg-gold text-maroon px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-maroon transition-all">
-                            Book Now
-                        </button>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-white/90 text-lg mb-8 leading-relaxed">
+                        Specially performed Vedic pujas and anusthans designed to address specific life concerns through disciplined spiritual practices.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <h4 class="text-gold font-semibold mb-2">Navchandi Path</h4>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <h4 class="text-gold font-semibold mb-2">Baglamukhi Abhishek</h4>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <h4 class="text-gold font-semibold mb-2">Mahamrityunjaya Jaap</h4>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                            <h4 class="text-gold font-semibold mb-2">Tantra Anusthan</h4>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-sun text-5xl text-gold mb-4"></i>
-                        <h3 class="font-serif text-2xl font-bold mb-2">Surya Shanti Puja</h3>
-                        <p class="text-white/80 mb-4">Worship of Sun God for health, success, and removing negative influences</p>
-                        <div class="text-3xl font-bold text-gold mb-2">₹3,100</div>
-                        <button class="bg-gold text-maroon px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-maroon transition-all">
-                            Book Now
-                        </button>
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-gradient-to-r from-gold to-saffron rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                        <i class="fas fa-om text-white text-5xl"></i>
                     </div>
-                </div>
-                
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-rupee text-5xl text-gold mb-4"></i>
-                        <h3 class="font-serif text-2xl font-bold mb-2">Lakshmi Kubera Puja</h3>
-                        <p class="text-white/80 mb-4">Divine worship for wealth, prosperity, and financial abundance</p>
-                        <div class="text-3xl font-bold text-gold mb-2">₹7,100</div>
-                        <button class="bg-gold text-maroon px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-maroon transition-all">
-                            Book Now
-                        </button>
-                    </div>
+                    <button onclick="scrollToSection('contact')" class="bg-gold text-maroon px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-maroon transition-all text-lg">
+                        Book Special Puja
+                    </button>
                 </div>
             </div>
         </div>
@@ -461,9 +619,9 @@
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">
-                    <span class="text-gradient">Spiritual Products</span>
+                    <span class="text-gradient">Sacred Spiritual Products</span>
                 </h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Authentic spiritual items blessed by Guru Ji for positive energy and divine protection</p>
+                <p class="text-gray-600 max-w-2xl mx-auto">Yantra, Mala, Kavach, Rudraksha and other spiritually energized items prepared according to Vedic traditions.</p>
                 <div class="w-24 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full mt-4"></div>
             </div>
             
@@ -538,92 +696,54 @@
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">
-                    <span class="text-gradient">Areas of Expertise</span>
+                    <span class="text-gradient">Our Spiritual Services</span>
                 </h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive knowledge in various spiritual and astrological disciplines</p>
                 <div class="w-24 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full mt-4"></div>
             </div>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-gradient-to-br from-saffron/5 to-gold/5 rounded-2xl p-8 border border-saffron/20 card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-star text-white text-2xl"></i>
+                <div class="service-card bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-20 h-20 bg-gradient-to-r from-saffron to-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-book text-white text-3xl"></i>
                     </div>
-                    <h3 class="font-bold text-maroon text-xl mb-3">Vedic Astrology</h3>
-                    <p class="text-gray-600 mb-4">Ancient Indian astrology system for accurate predictions and life guidance based on planetary positions.</p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Birth Chart Analysis</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Planetary Remedies</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Dasha Predictions</li>
-                    </ul>
+                    <h3 class="font-serif text-xl font-bold text-maroon mb-3">Navchandi Path</h3>
                 </div>
                 
-                <div class="bg-gradient-to-br from-maroon/5 to-saffron/5 rounded-2xl p-8 border border-maroon/20 card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-maroon to-saffron rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-heart text-white text-2xl"></i>
+                <div class="service-card bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-20 h-20 bg-gradient-to-r from-maroon to-saffron rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tint text-white text-3xl"></i>
                     </div>
-                    <h3 class="font-bold text-maroon text-xl mb-3">Kundali Matching</h3>
-                    <p class="text-gray-600 mb-4">Traditional Vedic matchmaking for harmonious marriages based on horoscope compatibility analysis.</p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>36 Guna Matching</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Mangal Dosha Check</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Compatibility Score</li>
-                    </ul>
+                    <h3 class="font-serif text-xl font-bold text-maroon mb-3">Baglamukhi Abhishek</h3>
                 </div>
                 
-                <div class="bg-gradient-to-br from-gold/5 to-saffron/5 rounded-2xl p-8 border border-gold/30 card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-gold to-saffron rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-home text-white text-2xl"></i>
+                <div class="service-card bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-20 h-20 bg-gradient-to-r from-gold to-saffron rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-star text-white text-3xl"></i>
                     </div>
-                    <h3 class="font-bold text-maroon text-xl mb-3">Vastu Consultation</h3>
-                    <p class="text-gray-600 mb-4">Ancient architectural science for harmonious living spaces and positive energy flow.</p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Home Vastu</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Office Vastu</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Energy Correction</li>
-                    </ul>
+                    <h3 class="font-serif text-xl font-bold text-maroon mb-3">Astrology Consultation</h3>
                 </div>
                 
-                <div class="bg-gradient-to-br from-saffron/5 to-maroon/5 rounded-2xl p-8 border border-saffron/20 card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-saffron to-maroon rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-gem text-white text-2xl"></i>
+                <div class="service-card bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-20 h-20 bg-gradient-to-r from-saffron to-maroon rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-white text-3xl"></i>
                     </div>
-                    <h3 class="font-bold text-maroon text-xl mb-3">Gemstone Therapy</h3>
-                    <p class="text-gray-600 mb-4">Energized gemstones for balancing planetary energies and removing life obstacles.</p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Birth Gem Analysis</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Energized Stones</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Wearing Guidelines</li>
-                    </ul>
+                    <h3 class="font-serif text-xl font-bold text-maroon mb-3">Love Problem Solution</h3>
                 </div>
                 
-                <div class="bg-gradient-to-br from-maroon/5 to-gold/5 rounded-2xl p-8 border border-maroon/20 card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-maroon to-gold rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-pray text-white text-2xl"></i>
+                <div class="service-card bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-20 h-20 bg-gradient-to-r from-maroon to-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-briefcase text-white text-3xl"></i>
                     </div>
-                    <h3 class="font-bold text-maroon text-xl mb-3">Puja Services</h3>
-                    <p class="text-gray-600 mb-4">Sacred rituals and pujas for divine blessings and solving specific life problems.</p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Personalized Pujas</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Yantra Energization</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Online Participation</li>
-                    </ul>
+                    <h3 class="font-serif text-xl font-bold text-maroon mb-3">Career & Business Guidance</h3>
                 </div>
                 
-                <div class="bg-gradient-to-br from-gold/5 to-maroon/5 rounded-2xl p-8 border border-gold/30 card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-gold to-maroon rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-briefcase text-white text-2xl"></i>
+                <div class="service-card bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-20 h-20 bg-gradient-to-r from-gold to-maroon rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-white text-3xl"></i>
                     </div>
-                    <h3 class="font-bold text-maroon text-xl mb-3">Career Guidance</h3>
-                    <p class="text-gray-600 mb-4">Astrological guidance for choosing the right career path and professional success.</p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Career Selection</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Business Growth</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-saffron mr-2"></i>Job Promotion</li>
-                    </ul>
+                    <h3 class="font-serif text-xl font-bold text-maroon mb-3">Negative Energy Removal</h3>
                 </div>
             </div>
-        </div>
     </section>
     
     <!-- How It Works Section -->
@@ -685,9 +805,8 @@
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">
-                    <span class="text-gradient">Client Success Stories</span>
+                    <span class="text-gradient">What Devotees Say</span>
                 </h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Real experiences from people who transformed their lives with divine guidance</p>
                 <div class="w-24 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full mt-4"></div>
             </div>
             
@@ -709,10 +828,10 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <span class="bg-saffron/10 text-saffron px-3 py-1 rounded-full text-sm font-medium">Career Guidance</span>
+                        <span class="bg-saffron/10 text-saffron px-3 py-1 rounded-full text-sm font-medium">Navchandi Path</span>
                     </div>
                     <p class="text-gray-700 italic leading-relaxed">
-                        "Guru Ji's Vedic astrology reading was incredibly accurate. His guidance helped me make the right career choices and my business has grown exponentially. The remedies he suggested really worked!"
+                        "Pandit Ji's Navchandi Path brought immense peace and prosperity to our family. The rituals were performed with complete devotion and authenticity."
                     </p>
                     <div class="mt-6 pt-4 border-t border-saffron/20">
                         <p class="text-sm text-gray-600">
@@ -739,10 +858,10 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <span class="bg-maroon/10 text-maroon px-3 py-1 rounded-full text-sm font-medium">Kundali Matching</span>
+                        <span class="bg-maroon/10 text-maroon px-3 py-1 rounded-full text-sm font-medium">Baglamukhi Abhishek</span>
                     </div>
                     <p class="text-gray-700 italic leading-relaxed">
-                        "The kundali matching service was exceptional. Guru Ji explained everything in detail and we're happily married now. His predictions about our compatibility were 100% accurate."
+                        "The Baglamukhi Abhishek performed by Pandit Ji helped overcome major obstacles in my career. I got promotion and success soon after."
                     </p>
                     <div class="mt-6 pt-4 border-t border-maroon/20">
                         <p class="text-sm text-gray-600">
@@ -769,10 +888,10 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <span class="bg-gold/20 text-maroon px-3 py-1 rounded-full text-sm font-medium">Vastu Consultation</span>
+                        <span class="bg-gold/20 text-maroon px-3 py-1 rounded-full text-sm font-medium">Astrology Consultation</span>
                     </div>
                     <p class="text-gray-700 italic leading-relaxed">
-                        "The vastu consultation brought positive changes to my clinic and home. Patient flow increased and family harmony improved. Highly recommended for anyone facing Vastu issues!"
+                        "Pandit Ji's astrological guidance was life-changing. His predictions were accurate and remedies really worked. Highly recommended!"
                     </p>
                     <div class="mt-6 pt-4 border-t border-gold/30">
                         <p class="text-sm text-gray-600">
@@ -799,10 +918,10 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <span class="bg-saffron/10 text-saffron px-3 py-1 rounded-full text-sm font-medium">Puja Services</span>
+                        <span class="bg-saffron/10 text-saffron px-3 py-1 rounded-full text-sm font-medium">Love Problem Solution</span>
                     </div>
                     <p class="text-gray-700 italic leading-relaxed">
-                        "Guru Ji performed the Maha Mrityunjaya Jaap for my husband's health. His condition improved significantly after the puja. I'm forever grateful for his divine blessings."
+                        "My relationship was going through tough times. Pandit Ji's guidance and remedies brought harmony and love back into our life."
                     </p>
                     <div class="mt-6 pt-4 border-t border-saffron/20">
                         <p class="text-sm text-gray-600">
@@ -829,10 +948,10 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <span class="bg-maroon/10 text-maroon px-3 py-1 rounded-full text-sm font-medium">Education Guidance</span>
+                        <span class="bg-maroon/10 text-maroon px-3 py-1 rounded-full text-sm font-medium">Career Guidance</span>
                     </div>
                     <p class="text-gray-700 italic leading-relaxed">
-                        "I was confused about my career path after 12th. Guru Ji's guidance helped me choose the right field and today I'm successful in my chosen profession. His predictions were spot on!"
+                        "I was confused about my career path. Pandit Ji's guidance helped me choose the right direction and today I'm successful in my field."
                     </p>
                     <div class="mt-6 pt-4 border-t border-maroon/20">
                         <p class="text-sm text-gray-600">
@@ -859,10 +978,10 @@
                         </div>
                     </div>
                     <div class="mb-4">
-                        <span class="bg-gold/20 text-maroon px-3 py-1 rounded-full text-sm font-medium">Gemstone Therapy</span>
+                        <span class="bg-gold/20 text-maroon px-3 py-1 rounded-full text-sm font-medium">Negative Energy Removal</span>
                     </div>
                     <p class="text-gray-700 italic leading-relaxed">
-                        "The gemstone suggested by Guru Ji changed my life completely. I was facing career stagnation, but after wearing the energized gemstone, I got a promotion and salary hike."
+                        "I was facing negative energy issues at home. Pandit Ji's remedies and puja completely transformed the atmosphere. Very grateful!"
                     </p>
                     <div class="mt-6 pt-4 border-t border-gold/30">
                         <p class="text-sm text-gray-600">
@@ -1100,6 +1219,26 @@
         </div>
     </section>
     
+    <!-- Final CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-saffron to-maroon text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Looking for Spiritual Guidance?</h2>
+            <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Consult Pandit Pradeep Guru Ji for authentic Vedic rituals and astrological insights.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+918109530280" class="bg-white text-saffron px-8 py-4 rounded-full font-semibold hover:bg-gold hover:text-maroon transition-all text-lg">
+                    <i class="fas fa-phone mr-2"></i>
+                    Call Now
+                </a>
+                <a href="https://wa.me/918109530280" target="_blank" class="bg-green-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-green-700 transition-all text-lg">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    WhatsApp Now
+                </a>
+            </div>
+        </div>
+    </section>
+    
     <!-- Contact Section -->
     <section id="contact" class="py-20 bg-gradient-to-r from-maroon to-saffron">
         <div class="container mx-auto px-4">
@@ -1275,18 +1414,24 @@
             </div>
             
             <div class="border-t border-white/20 mt-8 pt-8 text-center">
-                <p class="text-white/80">&copy; 2024 Trishakti Pradeep Guru. All rights reserved. | Designed with <i class="fas fa-heart text-gold"></i> for spiritual seekers</p>
+                <p class="text-white/80 mb-2">&copy; 2024 Trishakti Pradeep Guru. All rights reserved. | Designed with <i class="fas fa-heart text-gold"></i> for spiritual seekers</p>
+                <p class="text-white/60 text-sm">
+                    Design and Develop by 
+                    <a href="https://anrasolutions.com/" target="_blank" class="text-gold hover:text-white transition-colors font-semibold">
+                        Anra Solutions Private Limited
+                    </a>
+                </p>
             </div>
         </div>
     </footer>
     
     <!-- Sticky Call & WhatsApp Buttons -->
-    <div class="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
-        <a href="tel:+919876543210" class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors animate-pulse">
-            <i class="fas fa-phone text-xl"></i>
+    <div class="fixed bottom-4 md:bottom-6 right-4 md:right-6 z-40 flex flex-col space-y-2 md:space-y-3">
+        <a href="tel:+918109530280" class="bg-green-500 text-white w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors animate-pulse">
+            <i class="fas fa-phone text-lg md:text-xl"></i>
         </a>
-        <a href="https://wa.me/919876543210" target="_blank" class="bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-700 transition-colors">
-            <i class="fab fa-whatsapp text-xl"></i>
+        <a href="https://wa.me/918109530280" target="_blank" class="bg-green-600 text-white w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-700 transition-colors">
+            <i class="fab fa-whatsapp text-lg md:text-xl"></i>
         </a>
     </div>
     

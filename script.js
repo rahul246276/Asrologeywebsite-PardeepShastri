@@ -4,11 +4,40 @@ function toggleMobileMenu() {
     mobileMenu.classList.toggle('hidden');
 }
 
+// Scroll reveal animations
+window.addEventListener('scroll', () => {
+    const reveals = document.querySelectorAll('.scroll-reveal');
+    
+    reveals.forEach(element => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+            element.classList.add('active');
+        } else {
+            element.classList.remove('active');
+        }
+    });
+});
+
+// Parallax effect for hero section
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const parallax = document.querySelector('.parallax-bg');
+    if (parallax) {
+        parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+    }
+});
+
 // Smooth Scroll to Section
 function scrollToSection(sectionId) {
     const section = document.getElementById(sectionId);
     if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
+        section.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+        });
         
         // Close mobile menu if open
         const mobileMenu = document.getElementById('mobileMenu');
