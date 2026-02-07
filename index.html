@@ -121,21 +121,26 @@
             overflow-x: hidden;
         }
         
-        /* Hero Section Fixes */
+        /* Hero Section Fixes - Fixed Position */
         #home {
-            position: relative;
-            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
             display: flex;
             align-items: center;
-            background-attachment: fixed;
+            z-index: 1;
+            overflow: hidden;
         }
         
-        #home > .absolute {
+        #home > .parallax-bg {
             position: absolute !important;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
         }
         
         #home > .container {
@@ -143,9 +148,17 @@
             z-index: 5;
         }
         
+        /* Main content wrapper */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            background: white;
+            margin-top: 100vh;
+        }
+        
         /* Parallax Effect */
         .parallax-bg {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
@@ -412,6 +425,9 @@
             </div>
         </div>
     </section>
+    
+    <!-- Main Content Wrapper -->
+    <div class="main-content">
     
     <!-- About Section -->
     <section id="about" class="py-20 bg-gradient-to-b from-white to-gold-light/30">
@@ -1364,6 +1380,8 @@
             </div>
         </div>
     </section>
+    
+    </div> <!-- End Main Content Wrapper -->
     
     <!-- Footer -->
     <footer class="bg-maroon text-white py-12">
